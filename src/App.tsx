@@ -1,51 +1,38 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
+import { Loading } from "@/components/site/Loading";
 import { ContentProvider } from "@/contexts/ContentContext";
-import { useAuth } from "@/hooks/useAuth";
+import { PAGES } from "@/seo/pages";
+import GoogleAds from "./pages/GoogleAds.tsx";
 import Index from "./pages/Index.tsx";
-import AdminPanel from "./pages/AdminPanel.tsx";
-import Login from "./pages/Login.tsx";
+import MetaAds from "./pages/MetaAds.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import TermsOfUse from "./pages/TermsOfUse.tsx";
+import TikTokAds from "./pages/TikTokAds.tsx";
+import Umuarama from "./pages/Umuarama.tsx";
 
-const queryClient = new QueryClient();
+// Login e painel só são baixados por quem abre esses endereços. O visitante não carrega esse peso.
+const PrivateArea = lazy(() => import("./pages/PrivateArea.tsx"));
 
-const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { session, loading } = useAuth();
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
-  if (!session) return <Navigate to="/login" replace />;
-  return <>{children}</>;
-};
-
+/** O roteador fica em main.tsx (navegador) e em entry-server.tsx (HTML pronto do build). */
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <ContentProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/privacidade" element={<PrivacyPolicy />} />
-            <Route path="/termos" element={<TermsOfUse />} />
-            <Route path="/admin" element={<ProtectedRoute><AdminPanel /></ProtectedRoute>} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </ContentProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ContentProvider>
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        <Route path={PAGES.home.path} element={<Index />} />
+        <Route path={PAGES.umuarama.path} element={<Umuarama />} />
+        <Route path={PAGES.googleAds.path} element={<GoogleAds />} />
+        <Route path={PAGES.metaAds.path} element={<MetaAds />} />
+        <Route path={PAGES.tiktokAds.path} element={<TikTokAds />} />
+        <Route path={PAGES.privacy.path} element={<PrivacyPolicy />} />
+        <Route path={PAGES.terms.path} element={<TermsOfUse />} />
+        <Route path="/login" element={<PrivateArea page="login" />} />
+        <Route path="/admin" element={<PrivateArea page="admin" />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  </ContentProvider>
 );
 
 export default App;

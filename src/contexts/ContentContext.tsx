@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
 
 export interface Testimonial {
   id: string;
@@ -132,10 +131,10 @@ export interface SiteContent {
 }
 
 export const defaultContent: SiteContent = {
-  whatsappNumber: "5500000000000",
+  whatsappNumber: "5544999924439",
   whatsappMessage: "Olá! Quero saber mais sobre a gestão de tráfego pago.",
   metaPixelId: "000000000000000",
-  gtmId: "GTM-XXXXXXX",
+  gtmId: "GTM-T97SQTTR",
   heroHeadline: "Já anuncia e não vende? Ou ainda não anuncia e perde clientes todos os dias?",
   heroHighlight: "A gente resolve os dois.",
   heroSubheadline: "Na Acelera Ads, transformamos investimento em marketing em clientes reais. Criamos estratégias com Google Ads e Meta Ads para aumentar suas vendas, gerar oportunidades todos os dias e fazer sua empresa crescer com previsibilidade.",
@@ -271,11 +270,16 @@ export const defaultContent: SiteContent = {
   },
 };
 
+/** loading: ainda lendo o banco. ready: leu. error: não conseguiu ler e está usando o texto padrão. */
+export type ContentStatus = "loading" | "ready" | "error";
+
 interface ContentContextType {
   content: SiteContent;
+  status: ContentStatus;
   updateContent: (partial: Partial<SiteContent>) => void;
   resetContent: () => void;
-  getWhatsAppUrl: () => string;
+  /** Sem mensagem, usa a do painel. */
+  getWhatsAppUrl: (message?: string) => string;
   saving: boolean;
 }
 
@@ -287,43 +291,67 @@ export const useContent = () => {
   return ctx;
 };
 
+// O banco só é carregado depois que a página já apareceu. Assim o texto não espera por ele,
+// e quem lê sem JavaScript (robôs das IAs) recebe a página completa.
+const loadSupabase = async () => (await import("@/integrations/supabase/client")).supabase;
+
+const mergeContent = (saved: unknown): SiteContent | null =>
+  saved && Object.keys(saved as object).length > 0
+    ? { ...defaultContent, ...(saved as Partial<SiteContent>) }
+    : null;
+
 export const ContentProvider = ({ children }: { children: ReactNode }) => {
   const [content, setContent] = useState<SiteContent>(defaultContent);
   const [saving, setSaving] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [status, setStatus] = useState<ContentStatus>("loading");
 
   // Load from Supabase on mount
   useEffect(() => {
+    let active = true;
+    let unsubscribe = () => {};
+
     const load = async () => {
-      const { data } = await supabase
+      const supabase = await loadSupabase();
+      if (!active) return;
+
+      // Subscribe to realtime changes
+      const channel = supabase
+        .channel("site_content_changes")
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "site_content", filter: "id=eq.main" }, (payload) => {
+          const updated = mergeContent(payload.new?.content);
+          if (updated) setContent(updated);
+        })
+        .subscribe();
+      unsubscribe = () => { supabase.removeChannel(channel); };
+
+      const { data, error } = await supabase
         .from("site_content")
         .select("content")
         .eq("id", "main")
         .single();
+      if (!active) return;
+      if (error) throw error;
 
-      if (data?.content && Object.keys(data.content as object).length > 0) {
-        setContent({ ...defaultContent, ...(data.content as Partial<SiteContent>) });
-      }
-      setLoaded(true);
+      const saved = mergeContent(data?.content);
+      if (saved) setContent(saved);
+      setStatus("ready");
     };
-    load();
 
-    // Subscribe to realtime changes
-    const channel = supabase
-      .channel("site_content_changes")
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "site_content", filter: "id=eq.main" }, (payload) => {
-        if (payload.new?.content && Object.keys(payload.new.content as object).length > 0) {
-          setContent({ ...defaultContent, ...(payload.new.content as Partial<SiteContent>) });
-        }
-      })
-      .subscribe();
+    load().catch((error) => {
+      console.error("Não foi possível ler o conteúdo salvo do site:", error);
+      if (active) setStatus("error");
+    });
 
-    return () => { supabase.removeChannel(channel); };
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   // Save to Supabase (debounced via the admin panel)
   const saveToDb = useCallback(async (newContent: SiteContent) => {
     setSaving(true);
+    const supabase = await loadSupabase();
     await supabase
       .from("site_content")
       .update({ content: JSON.parse(JSON.stringify(newContent)) })
@@ -344,20 +372,12 @@ export const ContentProvider = ({ children }: { children: ReactNode }) => {
     saveToDb(defaultContent);
   }, [saveToDb]);
 
-  const getWhatsAppUrl = useCallback(() => {
-    return `https://wa.me/${content.whatsappNumber}?text=${encodeURIComponent(content.whatsappMessage)}`;
+  const getWhatsAppUrl = useCallback((message?: string) => {
+    return `https://wa.me/${content.whatsappNumber}?text=${encodeURIComponent(message ?? content.whatsappMessage)}`;
   }, [content.whatsappNumber, content.whatsappMessage]);
 
-  if (!loaded) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
-
   return (
-    <ContentContext.Provider value={{ content, updateContent, resetContent, getWhatsAppUrl, saving }}>
+    <ContentContext.Provider value={{ content, status, updateContent, resetContent, getWhatsAppUrl, saving }}>
       {children}
     </ContentContext.Provider>
   );

@@ -1,36 +1,23 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { useContent } from "@/contexts/ContentContext";
-import aceLeraLogo from "@/assets/acelera-logo.svg";
-import founders from "@/assets/founders.jpg";
-import founderHero from "@/assets/founder-hero.jpg";
-import solutionCell from "@/assets/clients/solution-cell.png";
-import arenaCastelo from "@/assets/clients/arena-castelo.jpg";
-import smartAssistencia from "@/assets/clients/smart-assistencia.jpg";
-import ishopToledo from "@/assets/clients/ishop-toledo.jpg";
-import nerdLogo from "@/assets/clients/nerd-logo.jpg";
-import favoritta from "@/assets/clients/favoritta.jpg";
-import fretesja from "@/assets/clients/fretesja.jpg";
-import fivegParts from "@/assets/clients/5g-parts.jpg";
-import seuJorge from "@/assets/clients/seu-jorge-boteco.png";
-import smartMsSolar from "@/assets/clients/smart-ms-solar.jpg";
-import ellerSemijoias from "@/assets/clients/eller-semijoias.jpg";
-import connectIphone from "@/assets/clients/connect-iphone.jpg";
-import otioEnsina from "@/assets/clients/otio-ensina.png";
-import "@/styles/landing.css";
-
-const WA_ICON = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z" />
-  </svg>
-);
-
-const track = (cta: string) => {
-  if (typeof window === "undefined") return;
-  (window as any).dataLayer = (window as any).dataLayer || [];
-  (window as any).dataLayer.push({ event: "whatsapp_click", cta_position: cta });
-  (window as any).fbq?.("track", "Contact");
-};
+import { PageLayout } from "@/components/site/PageLayout";
+import { WhatsAppButton } from "@/components/site/WhatsApp";
+import { PAGES } from "@/seo/pages";
+import { faqPage } from "@/seo/structured-data";
+import founders from "@/assets/founders.webp";
+import founderHero from "@/assets/founder-hero.webp";
+import solutionCell from "@/assets/clients/solution-cell.webp";
+import arenaCastelo from "@/assets/clients/arena-castelo.webp";
+import smartAssistencia from "@/assets/clients/smart-assistencia.webp";
+import ishopToledo from "@/assets/clients/ishop-toledo.webp";
+import nerdLogo from "@/assets/clients/nerd-logo.webp";
+import favoritta from "@/assets/clients/favoritta.webp";
+import fretesja from "@/assets/clients/fretesja.webp";
+import fivegParts from "@/assets/clients/5g-parts.webp";
+import seuJorge from "@/assets/clients/seu-jorge-boteco.webp";
+import smartMsSolar from "@/assets/clients/smart-ms-solar.webp";
+import ellerSemijoias from "@/assets/clients/eller-semijoias.webp";
+import connectIphone from "@/assets/clients/connect-iphone.webp";
+import otioEnsina from "@/assets/clients/otio-ensina.webp";
 
 const CLIENT_LOGOS = [
   { name: "Solution Cell", img: solutionCell },
@@ -48,82 +35,13 @@ const CLIENT_LOGOS = [
   { name: "OtioEnsina", img: otioEnsina },
 ];
 
+const wa = (cta: string) => <WhatsAppButton cta={cta}>Quero Vender Mais</WhatsAppButton>;
+
 export const AaLanding = () => {
-  const { content, getWhatsAppUrl } = useContent();
-  const headerRef = useRef<HTMLElement>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  const waHref = getWhatsAppUrl();
-
-  useEffect(() => {
-    const hd = headerRef.current;
-    const onScroll = () => hd?.classList.toggle("on", window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    const io = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
-    );
-    rootRef.current?.querySelectorAll(".aa-rv").forEach((el) => io.observe(el));
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      io.disconnect();
-    };
-  }, []);
-
-  const wa = (cta: string, extra: React.CSSProperties = {}) => (
-    <a
-      className="aa-btn aa-btn-wa"
-      href={waHref}
-      target="_blank"
-      rel="noopener"
-      data-cta={cta}
-      onClick={() => track(cta)}
-      style={extra}
-    >
-      {WA_ICON}
-      Quero Vender Mais
-    </a>
-  );
+  const { content } = useContent();
 
   return (
-    <div className="aa-root" ref={rootRef}>
-      <a
-        href="#top"
-        style={{ position: "absolute", left: "-9999px", top: 0 }}
-        onFocus={(e) => (e.currentTarget.style.left = "0")}
-        onBlur={(e) => (e.currentTarget.style.left = "-9999px")}
-      >
-        Pular para o conteúdo
-      </a>
-
-      <header id="aa-hd" className="aa-header" ref={headerRef}>
-        <div className="aa-wrap aa-nav">
-          <a href="#top" aria-label="Acelera Ads, início">
-            <img src={aceLeraLogo} alt="Acelera Ads" className="aa-logo" width={150} height={36} />
-          </a>
-          <a
-            className="aa-btn aa-btn-wa"
-            href={waHref}
-            target="_blank"
-            rel="noopener"
-            data-cta="header"
-            onClick={() => track("header")}
-          >
-            Falar com Especialista
-          </a>
-        </div>
-      </header>
-
-      <main id="top">
+    <PageLayout page={PAGES.home} schema={[faqPage(PAGES.home, content.faqItems)]}>
         {/* HERO */}
         <section className="aa-hero" aria-label="Apresentação">
           <div className="aa-wrap aa-hero-grid">
@@ -159,8 +77,8 @@ export const AaLanding = () => {
                 <img
                   src={founderHero}
                   alt="Kleber Comitre e Romário Carvalho, fundadores da Acelera Ads"
-                  width={470}
-                  height={352}
+                  width={960}
+                  height={1280}
                   {...({ fetchpriority: "high" } as any)}
                 />
                 <figcaption>
@@ -241,6 +159,7 @@ export const AaLanding = () => {
                 <span className="pn">Google Ads · intenção</span>
                 <h3>Capturamos quem já procura</h3>
                 <p>Sua empresa aparece no exato momento em que alguém pesquisa pelo seu produto ou serviço, pronto para comprar.</p>
+                <a className="aa-link" href={PAGES.googleAds.path}>Ver o Google Ads</a>
               </div>
               <div className="aa-pillar aa-rv" style={{ ["--i" as any]: 1 }}>
                 <div className="pic">
@@ -251,6 +170,7 @@ export const AaLanding = () => {
                 <span className="pn">Meta Ads · demanda</span>
                 <h3>Despertamos quem não conhece</h3>
                 <p>Instagram e Facebook colocam sua marca na frente do público certo e transformam atenção em conversas no WhatsApp.</p>
+                <a className="aa-link" href={PAGES.metaAds.path}>Ver o Meta Ads</a>
               </div>
               <div className="aa-pillar aa-rv" style={{ ["--i" as any]: 2 }}>
                 <div className="pic">
@@ -363,6 +283,9 @@ export const AaLanding = () => {
             <p className="aa-clients-line aa-rv">
               E também: <b>Solution Cell · Arena Castelo · H.Tech · 5G Parts · Favoritta Store · Seu Jorge Boteco · FretesJá · Eller Semijóias · Connect iPhone · OtioEnsina</b>. Mais de 30 empresas atendidas em Umuarama e região.
             </p>
+            <p className="aa-clients-more">
+              <a className="aa-link" href={`${PAGES.umuarama.path}#clientes`}>Ver as empresas de Umuarama</a>
+            </p>
           </div>
         </section>
 
@@ -370,7 +293,7 @@ export const AaLanding = () => {
         <section className="aa-sec" aria-labelledby="h-sobre" style={{ paddingTop: 0 }}>
           <div className="aa-wrap aa-founders">
             <figure className="aa-rv">
-              <img src={founders} alt="Kleber Comitre e Romário Carvalho, fundadores da Acelera Ads, em Umuarama PR" loading="lazy" width={520} height={390} />
+              <img src={founders} alt="Kleber Comitre e Romário Carvalho, fundadores da Acelera Ads, em Umuarama PR" loading="lazy" width={1080} height={1350} />
             </figure>
             <div className="aa-rv" style={{ ["--i" as any]: 1 }}>
               <span className="aa-kicker"><i /> Nossa missão</span>
@@ -425,50 +348,7 @@ export const AaLanding = () => {
             <p className="aa-note">Gratuita · Sem compromisso · Resposta no mesmo dia útil</p>
           </div>
         </section>
-      </main>
-
-      <footer className="aa-footer">
-        <div className="aa-wrap">
-          <div className="aa-f-grid">
-            <div>
-              <img src={aceLeraLogo} alt="Acelera Ads" width={150} height={32} />
-              <p>Agência de tráfego pago especializada em Google Ads e Meta Ads. Transformamos investimento em vendas previsíveis.</p>
-              <p className="aa-cnpj">CNPJ: 64.181.146/0001-63</p>
-            </div>
-            <div>
-              <h3>Contato</h3>
-              <ul>
-                <li><a href={`https://wa.me/${content.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noopener">+55 (44) 99992-4439</a></li>
-                <li><a href="mailto:contato@aceleraadsumuarama.com.br">contato@aceleraadsumuarama.com.br</a></li>
-                <li><p>Umuarama, Paraná, Brasil</p></li>
-              </ul>
-            </div>
-            <div>
-              <h3>Institucional</h3>
-              <ul>
-                <li><Link to="/privacidade">Política de Privacidade</Link></li>
-                <li><Link to="/termos">Termos de Uso</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="aa-f-bottom">
-            © {new Date().getFullYear()} Acelera Ads · Acelerador de Vendas. Todos os direitos reservados. · Umuarama/PR · CNPJ 64.181.146/0001-63
-          </div>
-        </div>
-      </footer>
-
-      <a
-        className="aa-wa-float"
-        href={waHref}
-        target="_blank"
-        rel="noopener"
-        aria-label="Falar no WhatsApp"
-        data-cta="float"
-        onClick={() => track("float")}
-      >
-        {WA_ICON}
-      </a>
-    </div>
+    </PageLayout>
   );
 };
 

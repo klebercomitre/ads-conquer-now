@@ -1,24 +1,25 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { SeoHidden } from "@/components/site/Seo";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { PAGES, SERVICE_PAGES } from "@/seo/pages";
+import "@/styles/landing.css";
+import "@/styles/pages.css";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div>
-  );
-};
+const NotFound = () => (
+  <div className="aa-root">
+    <SeoHidden title="Página não encontrada | Acelera Ads" />
+    <SiteHeader path="" />
+    <main className="aa-wrap ap-lost">
+      <h1 className="aa-display">Essa página não existe</h1>
+      <p>O endereço pode ter mudado ou foi digitado errado. Veja se é um destes:</p>
+      <ul>
+        {[PAGES.home, PAGES.umuarama, ...SERVICE_PAGES].map((page) => (
+          <li key={page.path}><a className="aa-link" href={page.path}>{page.name}</a></li>
+        ))}
+      </ul>
+    </main>
+    <SiteFooter />
+  </div>
+);
 
 export default NotFound;

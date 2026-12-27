@@ -1,0 +1,214 @@
+/* =====================================================================
+   Páginas internas (Umuarama, Google Ads, Meta Ads, TikTok Ads e erro 404).
+   Usa as cores e os botões de landing.css.
+   ===================================================================== */
+
+/* Topo */
+.aa-hero.ap-hero{padding:36px 0 64px}
+.ap-hero::after{display:none}
+/* O brilho azul começa atrás do cabeçalho, sem linha de corte */
+.aa-hero.ap-hero{overflow:visible}
+.aa-hero.ap-hero::before{top:-84px;background:radial-gradient(900px 560px at 78% 0%,hsl(228 85% 55% / .16),transparent 68%)}
+.ap-hero-grid{display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
+.aa-hero.ap-hero h1{font-size:clamp(2.1rem,4.7vw,3.5rem)}
+.ap-hero .aa-lead{margin:22px 0 32px;font-size:clamp(1.05rem,1.5vw,1.2rem)}
+.ap-crumb{display:flex;gap:9px;margin-bottom:26px;font-size:.88rem;color:var(--fg-2)}
+.ap-crumb a{color:inherit;text-decoration:none}
+.ap-crumb a:hover{color:var(--fg-0);text-decoration:underline;text-underline-offset:3px}
+.ap-crumb [aria-current]{color:var(--fg-1)}
+.ap-source{color:inherit;text-decoration-color:var(--fg-2);text-underline-offset:4px}
+.ap-source:hover{color:var(--fg-0)}
+@media(min-width:1000px){
+  .aa-hero.ap-hero{padding:56px 0 96px}
+  .ap-hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:80px;align-items:center}
+}
+
+.ap-photo{margin:0;width:100%;max-width:440px;justify-self:end}
+.ap-photo img{width:100%;border-radius:20px}
+.ap-photo figcaption{margin-top:16px;font-size:.92rem;color:var(--fg-1)}
+.ap-photo b{color:var(--fg-0)}
+@media(max-width:999px){.ap-photo{justify-self:start}}
+
+/* Dados rápidos, logo abaixo do topo */
+.ap-facts{margin-bottom:0}
+.ap-facts>div{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:15px 0;border-top:1px solid var(--line)}
+.ap-facts>div:last-child{border-bottom:1px solid var(--line)}
+.ap-facts dt{font-size:.92rem;color:var(--fg-2)}
+.ap-facts dd{margin:0;font-weight:600;color:var(--fg-0)}
+@media(min-width:900px){
+  .ap-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px}
+  .ap-facts>div,.ap-facts>div:last-child{display:block;padding:20px 0 0;border-top:1px solid var(--line-strong);border-bottom:0}
+  .ap-facts dt{margin-bottom:4px}
+}
+
+/* Seções */
+.ap-sec{padding:72px 0;scroll-margin-top:56px}
+.ap-band{background:var(--bg-2);border-block:1px solid var(--line)}
+.ap-sec h2.aa-display{max-width:24ch;margin:0;font-size:clamp(1.75rem,3.9vw,2.75rem);line-height:1.1}
+.ap-sec h3{color:var(--fg-0);margin:0}
+#h-fit{scroll-margin-top:120px}
+@media(min-width:768px){.ap-sec{padding:112px 0}}
+
+/* Umuarama: texto e mapa */
+.ap-region{display:grid;gap:0;grid-template-columns:minmax(0,1fr);margin-top:12px}
+.ap-point{margin-top:32px}
+.ap-point h3{font-size:1.18rem;font-weight:700}
+.ap-point p{margin:8px 0 0;color:var(--fg-1);max-width:52ch}
+.ap-map{display:block;width:100%;height:auto;margin:44px 0 0;overflow:visible}
+@media(min-width:1000px){
+  .ap-region{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:72px}
+  .ap-map{grid-area:1/2/3/3;align-self:center;margin:0}
+}
+.ap-map-ring{fill:none;stroke:hsl(228 50% 70% / .34);stroke-width:.3;stroke-dasharray:1 1.7}
+.ap-map-reach{fill:hsl(150 86% 65% / .08);stroke:var(--wa-light);stroke-width:1.5px;vector-effect:non-scaling-stroke;transform:scale(var(--km));transition:transform .6s var(--aa-ease)}
+.ap-town circle{fill:var(--fg-2);opacity:.45;transition:opacity .4s,fill .4s}
+.ap-town text{fill:var(--fg-2);opacity:.6;transition:opacity .4s,fill .4s}
+.ap-town.in circle,.ap-town.in text{fill:var(--fg-0);opacity:1}
+.ap-map text{font-size:5.7px;font-weight:500;paint-order:stroke;stroke:var(--bg-0);stroke-width:1.3px;stroke-linejoin:round}
+.ap-town-home circle{fill:var(--wa-light)}
+.ap-town-home text{fill:var(--wa-light);font-size:7px;font-weight:700}
+.ap-wide{display:none}
+@media(min-width:700px){
+  .ap-map text{font-size:4.1px;stroke-width:1px}
+  .ap-town-home text{font-size:5.4px}
+  .ap-wide{display:inline}
+}
+
+.ap-radius{border:0;margin:40px 0 0;padding:0}
+.ap-radius legend{padding:0;margin-bottom:12px;font-weight:700;color:var(--fg-0)}
+.ap-radius>div{display:inline-flex;padding:4px;border:1px solid var(--line-strong);border-radius:999px}
+.ap-radius input{position:absolute;opacity:0;pointer-events:none}
+.ap-radius span{display:flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;color:var(--fg-1);cursor:pointer;transition:background .2s,color .2s}
+.ap-radius label:hover span{color:var(--fg-0)}
+.ap-radius input:checked+span{background:var(--fg-0);color:var(--bg-0)}
+.ap-radius input:focus-visible+span{outline:2px solid var(--primary-bright);outline-offset:3px}
+.ap-reach{margin:20px 0 0;color:var(--fg-1);max-width:56ch;min-height:4.8em}
+.ap-reach b{color:var(--fg-0)}
+.ap-map-note{margin:4px 0 0;font-size:.85rem;color:var(--fg-2)}
+
+/* Lista de clientes */
+.ap-clients{list-style:none;margin:44px 0 0;padding:0}
+.ap-clients li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-items:center;padding:22px 0;border-top:1px solid var(--line-strong)}
+.ap-clients li:last-child{border-bottom:1px solid var(--line-strong)}
+.ap-clients img{width:64px;height:64px;border-radius:14px;object-fit:contain}
+.ap-clients h3{font-size:1.14rem;font-weight:700}
+.ap-clients p{margin:0}
+.ap-clients-seg{font-size:.92rem;color:var(--fg-2)}
+.ap-clients-ads{grid-column:2;color:var(--fg-1)}
+.ap-after{margin:28px 0 0;color:var(--fg-1)}
+@media(min-width:800px){
+  .ap-clients li{grid-template-columns:64px minmax(0,.8fr) minmax(0,1.2fr);column-gap:28px}
+  .ap-clients-ads{grid-column:3}
+}
+
+/* Links grandes para as outras páginas */
+.ap-links{list-style:none;margin:40px 0 0;padding:0}
+.ap-links li{border-top:1px solid var(--line-strong)}
+.ap-links li:last-child{border-bottom:1px solid var(--line-strong)}
+.ap-links a{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px 20px;align-items:center;padding:26px 0;color:var(--fg-0);text-decoration:none}
+.ap-links-name{font-family:"ZT Nature",system-ui,sans-serif;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;transition:color .2s}
+.ap-links-text{grid-column:1;color:var(--fg-1)}
+.ap-links svg{grid-area:1/2/3/3;width:28px;height:28px;color:var(--fg-2);transition:transform .3s var(--aa-ease),color .2s}
+.ap-links a:hover .ap-links-name,.ap-links a:hover svg{color:var(--wa-light)}
+.ap-links a:hover svg{transform:translateX(6px)}
+@media(min-width:800px){
+  .ap-links a{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) 28px;padding:32px 0}
+  .ap-links-text{grid-column:2}
+  .ap-links svg{grid-area:1/3}
+}
+
+/* O que está incluso */
+.ap-duties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 48px;margin:44px 0 0}
+.ap-duties>div{padding:20px 0 34px;border-top:1px solid var(--line-strong)}
+@media(min-width:800px){.ap-duties-4{grid-template-columns:1fr 1fr;gap:0 80px}}
+.ap-duties dt{font-size:1.12rem;font-weight:700;color:var(--fg-0)}
+.ap-duties dd{margin:8px 0 0;color:var(--fg-1)}
+
+/* Vale a pena / não vale */
+.ap-fit{display:grid;gap:44px;margin-top:44px}
+.ap-fit h3{font-size:1.25rem;font-weight:700;padding-bottom:16px}
+.ap-fit-yes h3{color:var(--wa-light)}
+.ap-fit ul{list-style:none;margin:0;padding:0}
+.ap-fit li{padding:16px 0;border-top:1px solid var(--line-strong);color:var(--fg-1)}
+.ap-fit a{color:var(--fg-0);text-underline-offset:4px}
+.ap-fit a:hover{color:var(--wa-light)}
+@media(min-width:800px){.ap-fit{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* Perguntas */
+.ap-faq{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.ap-faq .aa-faq{max-width:none;margin:0;width:100%}
+.ap-faq .aa-faq summary{font-size:1.04rem}
+.ap-faq .aa-ans{font-size:1rem;color:var(--fg-1)}
+@media(min-width:1000px){
+  .ap-faq{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:80px}
+  .ap-faq h2{position:sticky;top:120px;align-self:start}
+}
+
+/* Demonstrações do topo */
+.ap-demo{margin:0;width:100%;max-width:430px;justify-self:end}
+.ap-demo figcaption{margin-top:16px;font-size:.88rem;color:var(--fg-2)}
+.ap-demo p{margin:0}
+@media(max-width:999px){.ap-demo{justify-self:start}}
+
+/* Pesquisa no Google */
+.ap-serp{padding:22px;border-radius:20px;background:#fff;color:#202124;box-shadow:var(--shadow-lg)}
+.ap-serp-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border:1px solid #dfe1e5;border-radius:999px;font-size:1.02rem}
+.ap-serp-bar svg{width:18px;height:18px;flex:none;color:#4285f4}
+.ap-serp-bar span{animation:ap-type 1.1s steps(20) .4s both}
+.ap-serp-ad{padding:24px 0 22px;animation:ap-rise .6s var(--aa-ease) 1.6s both}
+.ap-serp-tag{font-size:.84rem;font-weight:700}
+.ap-serp-site{margin-top:8px!important;font-size:.86rem;color:#4d5156}
+.ap-serp-site b{display:block;color:#202124;font-weight:500;font-size:.94rem}
+.ap-serp-title{margin-top:8px!important;font-size:1.28rem;line-height:1.3;color:#1a0dab}
+.ap-serp-text{margin-top:6px!important;font-size:.95rem;line-height:1.5;color:#4d5156}
+.ap-serp-actions{display:flex;gap:10px;margin-top:16px!important}
+.ap-serp-actions span{padding:8px 18px;border:1px solid #dadce0;border-radius:999px;font-size:.92rem;font-weight:600;color:#1a0dab}
+.ap-serp-rest{display:grid;gap:10px;padding-top:20px;border-top:1px solid #ebedf0}
+.ap-serp-rest i{height:10px;border-radius:5px;background:#eceef1}
+.ap-serp-rest i:nth-child(1){width:62%;height:14px}
+.ap-serp-rest i:nth-child(3){width:78%}
+@keyframes ap-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes ap-rise{from{opacity:0;transform:translateY(12px)}}
+
+/* Conversa no WhatsApp */
+.ap-chat{display:flex;flex-direction:column;gap:10px;padding-bottom:22px;border-radius:20px;overflow:hidden;background:#0b141a;box-shadow:var(--shadow-lg);border:1px solid var(--line-strong)}
+.ap-chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;margin-bottom:12px!important;background:#202c33;color:#e9edef}
+.ap-chat-top i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#00a884;color:#06251e;font-style:normal;font-weight:700}
+.ap-chat-in,.ap-chat-out{max-width:82%;padding:11px 15px;border-radius:14px;color:#e9edef;font-size:1rem;line-height:1.45;animation:ap-rise .5s var(--aa-ease) both}
+.ap-chat-in{align-self:flex-start;margin-left:16px!important;border-top-left-radius:4px;background:#202c33}
+.ap-chat-out{align-self:flex-end;margin-right:16px!important;border-top-right-radius:4px;background:#005c4b;animation-delay:1.1s}
+.ap-chat-in:nth-child(2){animation-delay:.3s}
+.ap-chat-in:nth-child(4){animation-delay:1.9s}
+.ap-chat small{display:block;margin-bottom:4px;font-size:.84rem;color:#53bdeb}
+
+/* Roteiro do TikTok: cada pedaço da barra tem o tamanho do tempo da cena */
+.ap-script{padding:28px 26px 8px;border:1px solid var(--line-strong);border-radius:20px;background:var(--bg-2);box-shadow:var(--shadow-lg)}
+.ap-script-bar{display:flex;gap:5px;margin-bottom:12px}
+.ap-script-bar i{flex:1 1 0;height:7px;border-radius:4px;overflow:hidden;color:var(--fg-2);background:var(--line-strong)}
+.ap-script-bar i:first-child{color:var(--wa-light)}
+.ap-script-bar i::after{content:"";display:block;height:100%;background:currentColor;transform-origin:left;animation:ap-play .5s linear .4s both}
+.ap-script-bar i:nth-child(2)::after{animation-duration:2s;animation-delay:.9s}
+.ap-script-bar i:nth-child(3)::after{animation-duration:.8s;animation-delay:2.9s}
+.ap-script ol{list-style:none;margin:0;padding:0}
+.ap-script li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:20px 0}
+.ap-script li+li{border-top:1px solid var(--line)}
+.ap-script span{padding-top:3px;font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--fg-2)}
+.ap-script li:first-child span{color:var(--wa-light)}
+.ap-script b{font-size:1.14rem;line-height:1.35;color:var(--fg-0)}
+.ap-script p{margin-top:4px;color:var(--fg-1)}
+@keyframes ap-play{from{transform:scaleX(0)}}
+
+/* Final */
+.ap-final h2{max-width:20ch;margin-inline:auto}
+@media(min-width:768px){.aa-sec.ap-final{padding:128px 0}}
+
+/* Página não encontrada */
+.ap-lost{padding-block:96px 128px;min-height:62vh}
+.ap-lost h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch}
+.ap-lost p{margin:18px 0 8px;color:var(--fg-1)}
+.ap-lost ul{list-style:none;margin:0;padding:0}
+
+@media(prefers-reduced-motion:reduce){
+  .ap-serp-bar span,.ap-serp-ad,.ap-chat-in,.ap-chat-out,.ap-script-bar i::after{animation:none}
+  .ap-map-reach{transition:none}
+}

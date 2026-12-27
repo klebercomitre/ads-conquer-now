@@ -26,6 +26,7 @@
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overflow-x:hidden;
+  overflow-x:clip;
   display:block;
 }
 .aa-root *{box-sizing:border-box}
@@ -41,6 +42,8 @@
 
 .aa-display{font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;color:var(--fg-0)}
 h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
+/* Título pequeno usa a letra do texto: na dos títulos grandes, "raio" lia "ralo" e "COM" lia "OOM" */
+.aa-root h3{font-family:inherit}
 .aa-lead{color:var(--fg-1);font-size:1.06rem;line-height:1.7;max-width:600px;text-wrap:pretty}
 @media(min-width:768px){.aa-lead{font-size:1.13rem}}
 .aa-center{text-align:center}
@@ -48,10 +51,14 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 .aa-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-2);margin-bottom:20px}
 .aa-kicker i{width:6px;height:6px;border-radius:50%;background:var(--wa-light);font-style:normal}
 
-.aa-rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--aa-ease),transform .7s var(--aa-ease);transition-delay:calc(var(--i,0)*70ms)}
-.aa-rv.in{opacity:1;transform:none}
+/* O bloco nasce visível. Só o que está fora da tela espera a vez: a classe aa-wait é posta pelo useReveal. */
+.aa-rv{transition:opacity .7s var(--aa-ease),transform .7s var(--aa-ease);transition-delay:calc(var(--i,0)*70ms)}
+.aa-root .aa-rv.aa-wait{opacity:0;transform:translateY(22px);transition:none}
+.aa-hero .aa-rv{animation:aa-in .7s var(--aa-ease) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes aa-in{from{opacity:.01;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){
-  .aa-rv{opacity:1;transform:none;transition:none}
+  .aa-rv{transition:none}
+  .aa-hero .aa-rv{animation:none}
   .aa-mq-track{animation:none!important;flex-wrap:wrap;width:100%!important;justify-content:center}
   .aa-dot{animation:none!important}
 }
@@ -76,9 +83,18 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 .aa-header.on{background:hsl(228 60% 4% / .8);backdrop-filter:blur(14px);border-color:var(--line)}
 .aa-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
 @media(min-width:768px){.aa-nav{height:84px}}
-.aa-nav .aa-logo{height:44px;width:auto;max-width:60vw;object-fit:contain}
-@media(min-width:768px){.aa-nav .aa-logo{height:48px}}
+.aa-nav .aa-logo{height:38px;width:auto}
 .aa-nav .aa-btn{min-height:42px;padding:0 22px;font-size:.88rem;box-shadow:none;white-space:nowrap;flex-shrink:0}
+
+.aa-menu{display:none}
+@media(min-width:960px){
+  .aa-menu{display:flex;gap:4px;margin-left:auto;margin-right:10px}
+  .aa-menu a{padding:10px 13px;font-size:.93rem;font-weight:600;color:var(--fg-1);text-decoration:none;transition:color .2s}
+  .aa-menu a:hover{color:var(--fg-0)}
+  .aa-menu a[aria-current]{color:var(--wa-light)}
+}
+.aa-skip{position:absolute;left:-9999px;top:0;z-index:70;padding:12px 18px;background:var(--fg-0);color:var(--bg-0)}
+.aa-skip:focus{left:0}
 
 /* Hero */
 .aa-hero{position:relative;padding:72px 0 88px;overflow:hidden}
@@ -143,6 +159,7 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 .aa-pillar .pn{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-bright);display:block;margin-bottom:14px}
 .aa-pillar h3{font-size:1.2rem;font-weight:800;letter-spacing:-.015em;margin:0 0 10px;color:var(--fg-0)}
 .aa-pillar p{font-size:.94rem;color:var(--fg-2);line-height:1.65;margin:0}
+.aa-pillar .aa-link{margin-top:14px;padding:0}
 .aa-pillar .pic{width:46px;height:46px;border-radius:13px;background:var(--primary-soft);color:var(--primary-bright);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
 .aa-pillar .pic svg{width:22px;height:22px}
 
@@ -186,6 +203,7 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 .aa-case dd{font-size:.9rem;color:var(--fg-1);margin:0}
 .aa-clients-line{margin-top:28px;text-align:center;font-size:.88rem;color:var(--fg-2)}
 .aa-clients-line b{color:var(--fg-1)}
+.aa-clients-more{text-align:center;margin:10px 0 0}
 
 /* Fundadores */
 .aa-founders{display:grid;gap:44px;grid-template-columns:1fr;align-items:center}
@@ -222,7 +240,8 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 /* Footer */
 .aa-footer{border-top:1px solid var(--line);padding:64px 0 32px;background:var(--bg-0);color:var(--fg-0)}
 .aa-f-grid{display:grid;gap:36px;grid-template-columns:1fr}
-@media(min-width:760px){.aa-f-grid{grid-template-columns:1.4fr 1fr 1fr}}
+@media(min-width:600px){.aa-f-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.aa-f-grid{grid-template-columns:1.4fr 1fr 1.35fr 1fr}}
 .aa-f-grid img{height:32px;width:auto;margin-bottom:16px}
 .aa-f-grid p{color:var(--fg-2);font-size:.9rem;margin:0 0 8px}
 .aa-f-grid a{font-size:.88rem;color:var(--fg-2);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
@@ -230,7 +249,7 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
 .aa-f-grid h3{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-1);font-weight:700;margin:0 0 14px}
 .aa-f-grid ul{list-style:none;padding:0;margin:0}
 .aa-f-grid li{margin-bottom:8px}
-.aa-cnpj{margin-top:14px;font-weight:600;color:var(--fg-1);font-variant-numeric:tabular-nums}
+.aa-f-city{font-size:.88rem;line-height:32px;color:var(--fg-2)}
 .aa-f-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);text-align:center;font-size:.78rem;color:var(--fg-2)}
 
 /* WhatsApp flutuante */
@@ -257,7 +276,7 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
   .aa-stage-card figcaption{padding:15px 18px;font-size:.86rem}
   .aa-btn{width:100%;padding:0 24px}
   .aa-nav{gap:10px;height:64px}
-  .aa-nav .aa-logo{height:40px}
+  .aa-nav .aa-logo{height:32px}
   .aa-nav .aa-btn{width:auto;min-height:38px;padding:0 14px;font-size:.75rem;flex:none;gap:6px}
   .aa-pains-close .aa-btn,.aa-offer-inner .aa-btn,.aa-final .aa-btn{max-width:none}
   .aa-pain{padding:18px 2px;gap:14px}
@@ -273,7 +292,7 @@ h2.aa-display{font-size:clamp(1.8rem,4.6vw,3.2rem);margin-bottom:20px}
   .aa-tile figcaption{font-size:.64rem}
   .aa-faq summary{font-size:.94rem;padding:20px 2px}
   .aa-wa-float{width:52px;height:52px;bottom:16px;right:16px}
-  .aa-footer{padding:48px 0 28px}
+  .aa-footer{padding:48px 0 84px}
 }
 @media(max-width:380px){
   .aa-hero h1{font-size:1.85rem}
