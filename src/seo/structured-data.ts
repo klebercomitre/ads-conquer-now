@@ -1,7 +1,7 @@
 // Ficha técnica que o Google e as IAs leem (schema.org). Não aparece para o visitante.
 // Só entra aqui o que também está escrito no site.
 
-import { PAGES, SERVICE_PAGES, SITE_URL, pageUrl, type PublicPage } from "./pages";
+import { SERVICE_PAGES, SITE_URL, pageTrail, pageUrl, type PublicPage } from "./pages";
 
 type Node = Record<string, unknown>;
 
@@ -76,7 +76,7 @@ const website = (): Node => ({
 const breadcrumb = (page: PublicPage): Node => ({
   "@type": "BreadcrumbList",
   "@id": `${pageUrl(page)}#breadcrumb`,
-  itemListElement: [PAGES.home, page].map((item, index) => ({
+  itemListElement: pageTrail(page).map((item, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: item.name,
@@ -116,6 +116,42 @@ export const faqPage = (page: PublicPage, questions: Question[]): Node => ({
     "@type": "Question",
     name: question,
     acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});
+
+/** Página que mostra o resultado de um cliente. `city` vem como "Umuarama" ou "Toledo, PR". */
+export const clientResult = (page: PublicPage, client: { name: string; segment: string; city: string }): Node => {
+  const [addressLocality, addressRegion = "PR"] = client.city.split(", ");
+  return {
+    "@type": "Article",
+    "@id": `${pageUrl(page)}#article`,
+    headline: page.title.split(" | ")[0],
+    description: page.description,
+    inLanguage: "pt-BR",
+    datePublished: "2026-12-27",
+    dateModified: page.updatedAt,
+    image: OG_IMAGE,
+    mainEntityOfPage: { "@id": `${pageUrl(page)}#webpage` },
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    about: {
+      "@type": "Organization",
+      name: client.name,
+      description: client.segment,
+      address: { "@type": "PostalAddress", addressLocality, addressRegion, addressCountry: "BR" },
+    },
+  };
+};
+
+/** Lista de páginas, na mesma ordem em que aparecem para o visitante. */
+export const pageList = (page: PublicPage, items: PublicPage[]): Node => ({
+  "@type": "ItemList",
+  "@id": `${pageUrl(page)}#list`,
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    url: pageUrl(item),
   })),
 });
 

@@ -112,6 +112,9 @@ const MetaAds = () => (
       <div className="aa-wrap">
         <h2 className="aa-display aa-rv" id="h-clients">Quem anuncia no Instagram com a gente</h2>
         <ClientList clients={META_CLIENTS} showCity />
+        <p className="ap-after aa-rv">
+          <a className="aa-link" href={PAGES.clients.path}>Ver todos os resultados</a>
+        </p>
       </div>
     </section>
 

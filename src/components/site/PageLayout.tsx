@@ -9,6 +9,7 @@ import { WhatsAppFloat } from "./WhatsApp";
 import { useReveal } from "./useReveal";
 import "@/styles/landing.css";
 import "@/styles/pages.css";
+import "@/styles/effects.css";
 
 interface PageLayoutProps {
   page: PublicPage;

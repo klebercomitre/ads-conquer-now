@@ -1,0 +1,130 @@
+/* =====================================================================
+   Números dos clientes: lista, cartão, placar e gráficos (Results.tsx).
+   Desenhado primeiro para o celular. Usa as cores de landing.css.
+   ===================================================================== */
+.aa-root{--bar:hsl(152 40% 36%)}
+
+/* Linha fina no alto do bloco. Quem desenha a linha na tela é effects.css. */
+.ap-line{position:relative}
+.ap-line::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line-strong)}
+
+.aa-root .ap-logo{flex:none;border-radius:14px;object-fit:contain}
+.ap-arrow{flex:none;width:24px;height:24px;color:var(--fg-2);transition:transform .3s var(--aa-ease),color .2s}
+.ap-tap:hover .ap-arrow{color:var(--wa-light);transform:translateX(5px)}
+
+.ap-roll{display:inline-flex;font-family:"ZT Nature",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--fg-0)}
+
+/* Gráfico pequeno, sem número. Sempre cabem 12 meses: quem começou no meio do ano aparece encostado à direita. */
+.ap-mini{--gap:3px;display:flex;align-items:flex-end;justify-content:flex-end;gap:var(--gap);height:44px;border-bottom:1px solid var(--line-strong)}
+.ap-mini i{flex:0 0 calc((100% - 11*var(--gap))/12);height:var(--h);min-height:2px;border-radius:3px 3px 0 0;background:var(--bar)}
+.ap-mini .best{background:var(--wa-light)}
+
+/* Lista */
+.ap-results{list-style:none;margin:32px 0 0;padding:0}
+.ap-results li:last-child{border-bottom:1px solid var(--line-strong)}
+.ap-results a{display:grid;grid-template-columns:56px minmax(0,1fr) 84px 24px;gap:20px 16px;align-items:center;padding:26px 0 28px;color:var(--fg-0);text-decoration:none}
+.ap-results p{margin:0}
+.ap-results h3{font-size:1.14rem;font-weight:700;line-height:1.3}
+.ap-results-who{grid-column:2/4}
+.ap-results-who p{font-size:.92rem;color:var(--fg-2)}
+.ap-results-number{grid-column:1/3}
+.ap-results-number p{margin-top:6px;font-size:.95rem;line-height:1.4;text-wrap:balance;color:var(--fg-1)}
+.ap-results .ap-roll{font-size:2.7rem}
+.ap-results .ap-mini{grid-column:3/5;align-self:end;height:58px}
+.ap-results .ap-arrow{grid-area:1/4}
+@media(min-width:800px){
+  .ap-results a{grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr) 176px 28px;gap:0 28px;padding:30px 0}
+  .ap-results-who{grid-column:2}
+  .ap-results-number{grid-column:3}
+  .ap-results .ap-mini{--gap:4px;grid-column:4;align-self:center;height:62px}
+  .ap-results .ap-arrow{grid-area:1/5}
+}
+
+/* Cartão da página inicial */
+.ap-card{display:flex;flex-direction:column;padding:24px;border:1px solid var(--line-strong);border-radius:20px;background:var(--bg-2);color:var(--fg-0);text-decoration:none}
+.ap-card:hover{border-color:hsl(150 86% 65% / .4)}
+.ap-card p{margin:0}
+.ap-card h3{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
+.ap-card-top{display:flex;align-items:center;gap:14px;min-height:50px;margin-bottom:26px}
+.ap-card-top p{font-size:.88rem;color:var(--fg-2)}
+.ap-card .ap-roll{align-self:flex-start;font-size:3.5rem;color:var(--wa-light)}
+.ap-card .ap-card-label{margin:8px 0 26px;text-wrap:balance;color:var(--fg-1)}
+.ap-card .ap-mini{--gap:5px;height:72px;margin:auto 0 20px}
+.ap-card-more{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:.95rem}
+/* Três cartões estreitos lado a lado: o nome pode ocupar duas linhas, e os números ficam na mesma altura */
+@media(min-width:880px) and (max-width:1180px){.ap-card-top{min-height:68px}}
+
+/* Placar */
+.ap-score{margin:0;width:100%}
+.ap-score>div{display:flex;flex-direction:column-reverse;gap:10px;padding:24px 0}
+.ap-score>div:last-child{padding-bottom:0}
+.ap-score dt{font-weight:600;color:var(--fg-0)}
+.ap-score small{display:block;font-size:.92rem;font-weight:400;color:var(--fg-2)}
+.ap-score dd{margin:0}
+.ap-score .ap-roll{font-size:clamp(3.4rem,17vw,4.8rem);color:var(--wa-light)}
+
+/* Topo da página de um cliente: a luz fica verde, atrás do número */
+.aa-hero.ap-case::before{background:radial-gradient(760px 520px at calc(50% - 330px) 340px,hsl(150 86% 45% / .1),transparent 68%),radial-gradient(900px 560px at 69% 56px,hsl(228 85% 55% / .16),transparent 68%)}
+@media(max-width:700px){
+  .aa-hero.ap-case::before{background:radial-gradient(400px 330px at 40% 360px,hsl(150 86% 45% / .15),transparent 70%),radial-gradient(420px 380px at 76% 80px,hsl(228 85% 55% / .28),transparent 70%)}
+}
+.ap-case-who{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:.95rem;line-height:1.45;color:var(--fg-1)}
+.aa-hero.ap-case h1{font-size:clamp(1.5rem,6.4vw,2.1rem);line-height:1.15;letter-spacing:-.03em}
+.ap-case h1>span{display:block}
+.ap-case h1>.ap-roll{display:flex;width:max-content;margin:.06em 0 .1em -.03em;font-size:clamp(4.4rem,25.5vw,8.6rem);letter-spacing:-.045em;color:var(--wa-light)}
+@media(min-width:1000px){
+  .ap-case h1>.ap-roll{font-size:8.6rem}
+  /* A tabela aberta cresce para baixo, sem empurrar o texto do lado */
+  .ap-case .ap-hero-grid{align-items:start}
+  .ap-case .ap-chart{margin-top:48px}
+}
+
+/* Gráfico mês a mês */
+.ap-chart{width:100%;margin:0;padding:22px 18px 10px;border:1px solid var(--line-strong);border-radius:20px;background:var(--bg-2)}
+.ap-chart h2{margin:0;font-family:inherit;font-size:1.05rem;font-weight:700;letter-spacing:0;line-height:1.35;color:var(--fg-0)}
+.ap-chart figcaption p{margin:2px 0 0;font-size:.88rem;color:var(--fg-2)}
+.ap-chart-read{display:flex;align-items:baseline;gap:10px;margin:20px 0 0;color:var(--fg-1)}
+.ap-chart-read b{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--fg-0)}
+.ap-chart-area{container-type:inline-size;position:relative;height:190px;margin:22px 0 34px 36px;border-bottom:1px solid var(--line-strong)}
+.ap-chart-lines i{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.ap-chart-lines i::before{content:attr(data-tick);position:absolute;right:100%;top:0;width:36px;transform:translateY(-50%);font-size:.74rem;font-style:normal;font-variant-numeric:tabular-nums;color:var(--fg-2)}
+.ap-plot{position:absolute;inset:0;display:flex;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.ap-plot:focus-visible{outline:2px solid var(--primary-bright);outline-offset:6px;border-radius:4px}
+.ap-plot>div{position:relative;flex:1 1 0;display:flex;align-items:flex-end;justify-content:center}
+.ap-plot span{display:block;width:min(64%,24px);border-radius:4px 4px 0 0;overflow:hidden}
+.ap-plot i{display:block;height:100%;border-radius:4px 4px 0 0;background:var(--bar);transition:background .2s}
+.ap-plot .on i{background:var(--wa-light)}
+.ap-plot>div::after{content:attr(data-month);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:9px;font-size:.72rem;line-height:1;color:var(--fg-2);transition:color .2s}
+.ap-plot .on::after{color:var(--fg-0);font-weight:700}
+/* No celular, nove meses ou mais não cabem lado a lado: aparece um nome sim, um não, contando do fim. */
+@container(max-width:300px){
+  .ap-plot:has(:nth-child(9))>:nth-last-child(even):not(.on)::after,
+  .ap-plot:has(:nth-child(9))>.on+*::after,
+  .ap-plot:has(:nth-child(9))>:has(+.on)::after{visibility:hidden}
+}
+
+.ap-chart details{border-top:1px solid var(--line)}
+.ap-chart summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:.92rem;color:var(--fg-1);cursor:pointer;list-style:none}
+.ap-chart summary::-webkit-details-marker{display:none}
+.ap-chart summary::after{content:"+";font-size:1.2rem;color:var(--fg-2)}
+.ap-chart details[open] summary::after{content:"−"}
+.ap-chart table{width:100%;margin-bottom:14px;border-collapse:collapse;font-size:.95rem}
+.ap-chart th,.ap-chart td{padding:8px 0;border-top:1px solid var(--line);font-weight:400;text-align:left;color:var(--fg-1)}
+.ap-chart td{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg-0)}
+.ap-chart th small{font-size:.86em;color:var(--fg-2)}
+.ap-chart tfoot :is(th,td){font-weight:700;color:var(--fg-0)}
+@media(min-width:600px){
+  .ap-chart{padding:28px 28px 12px}
+  .ap-chart-area{height:230px}
+}
+
+/* Como o número foi contado, e o antes e depois do perfil */
+.ap-count{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.ap-count p{margin:0;max-width:60ch;color:var(--fg-1)}
+@media(min-width:900px){.ap-count{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:start}}
+.ap-bars{display:grid;gap:14px;margin:0 0 32px}
+.ap-bars>div{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:10px}
+.ap-bars dt{font-size:.92rem;color:var(--fg-2)}
+.ap-bars dd{display:flex;align-items:center;gap:10px;margin:0;font-size:.95rem;font-weight:600;white-space:nowrap;color:var(--fg-0)}
+.ap-bars i{flex:none;width:calc((100% - 70px)*var(--share));height:18px;border-radius:0 4px 4px 0;background:var(--bar)}
+.ap-bars>div:last-child i{background:var(--wa-light)}

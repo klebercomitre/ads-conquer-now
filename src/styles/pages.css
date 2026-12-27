@@ -1,5 +1,5 @@
 /* =====================================================================
-   Páginas internas (Umuarama, Google Ads, Meta Ads, TikTok Ads e erro 404).
+   Páginas internas (Umuarama, serviços, clientes e erro 404).
    Usa as cores e os botões de landing.css.
    ===================================================================== */
 
@@ -8,7 +8,12 @@
 .ap-hero::after{display:none}
 /* O brilho azul começa atrás do cabeçalho, sem linha de corte */
 .aa-hero.ap-hero{overflow:visible}
-.aa-hero.ap-hero::before{top:-84px;background:radial-gradient(900px 560px at 78% 0%,hsl(228 85% 55% / .16),transparent 68%)}
+/* A área da luz é maior que a tela, para ela andar (effects.css) sem mostrar a borda */
+.aa-hero.ap-hero::before{inset:-140px -25% 0;background:radial-gradient(900px 560px at 69% 56px,hsl(228 85% 55% / .16),transparent 68%)}
+/* No celular a luz é menor, para aparecer inteira na tela */
+@media(max-width:700px){
+  .aa-hero.ap-hero::before{background:radial-gradient(420px 380px at 76% 100px,hsl(228 85% 55% / .3),transparent 70%)}
+}
 .ap-hero-grid{display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
 .aa-hero.ap-hero h1{font-size:clamp(2.1rem,4.7vw,3.5rem)}
 .ap-hero .aa-lead{margin:22px 0 32px;font-size:clamp(1.05rem,1.5vw,1.2rem)}
@@ -60,9 +65,10 @@
   .ap-map{grid-area:1/2/3/3;align-self:center;margin:0}
 }
 .ap-map-ring{fill:none;stroke:hsl(228 50% 70% / .34);stroke-width:.3;stroke-dasharray:1 1.7}
-.ap-map-reach{fill:hsl(150 86% 65% / .08);stroke:var(--wa-light);stroke-width:1.5px;vector-effect:non-scaling-stroke;transform:scale(var(--km));transition:transform .6s var(--aa-ease)}
-.ap-town circle{fill:var(--fg-2);opacity:.45;transition:opacity .4s,fill .4s}
-.ap-town text{fill:var(--fg-2);opacity:.6;transition:opacity .4s,fill .4s}
+.ap-map-reach{fill:hsl(150 86% 65% / .08);stroke:var(--wa-light);stroke-width:1.5px;vector-effect:non-scaling-stroke;transform:scale(var(--km))}
+.ap-map-ping{fill:none;stroke:var(--wa-light);stroke-width:1.5px;vector-effect:non-scaling-stroke;opacity:0}
+.ap-town circle{fill:var(--fg-2);opacity:.45}
+.ap-town text{fill:var(--fg-2);opacity:.6}
 .ap-town.in circle,.ap-town.in text{fill:var(--fg-0);opacity:1}
 .ap-map text{font-size:5.7px;font-weight:500;paint-order:stroke;stroke:var(--bg-0);stroke-width:1.3px;stroke-linejoin:round}
 .ap-town-home circle{fill:var(--wa-light)}
@@ -88,14 +94,20 @@
 
 /* Lista de clientes */
 .ap-clients{list-style:none;margin:44px 0 0;padding:0}
-.ap-clients li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-items:center;padding:22px 0;border-top:1px solid var(--line-strong)}
+.ap-clients li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px 18px;align-items:center;padding:24px 0}
 .ap-clients li:last-child{border-bottom:1px solid var(--line-strong)}
-.ap-clients img{width:64px;height:64px;border-radius:14px;object-fit:contain}
 .ap-clients h3{font-size:1.14rem;font-weight:700}
+.ap-clients a{color:inherit;text-decoration:none}
+.ap-clients a::after{content:"";position:absolute;inset:0;z-index:1}
+.ap-clients li:hover a{text-decoration:underline;text-underline-offset:4px}
 .ap-clients p{margin:0}
 .ap-clients-seg{font-size:.92rem;color:var(--fg-2)}
 .ap-clients-ads{grid-column:2;color:var(--fg-1)}
+.ap-clients .ap-clients-result{margin-top:8px;color:var(--fg-0)}
+.ap-clients-result b{color:var(--wa-light)}
+.ap-clients-result::after{content:"\00a0→";color:var(--fg-2)}
 .ap-after{margin:28px 0 0;color:var(--fg-1)}
+.ap-after .aa-link{padding:0}
 @media(min-width:800px){
   .ap-clients li{grid-template-columns:64px minmax(0,.8fr) minmax(0,1.2fr);column-gap:28px}
   .ap-clients-ads{grid-column:3}
@@ -103,7 +115,6 @@
 
 /* Links grandes para as outras páginas */
 .ap-links{list-style:none;margin:40px 0 0;padding:0}
-.ap-links li{border-top:1px solid var(--line-strong)}
 .ap-links li:last-child{border-bottom:1px solid var(--line-strong)}
 .ap-links a{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:6px 20px;align-items:center;padding:26px 0;color:var(--fg-0);text-decoration:none}
 .ap-links-name{font-family:"ZT Nature",system-ui,sans-serif;font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;transition:color .2s}
@@ -119,7 +130,7 @@
 
 /* O que está incluso */
 .ap-duties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 48px;margin:44px 0 0}
-.ap-duties>div{padding:20px 0 34px;border-top:1px solid var(--line-strong)}
+.ap-duties>div{padding:20px 0 34px}
 @media(min-width:800px){.ap-duties-4{grid-template-columns:1fr 1fr;gap:0 80px}}
 .ap-duties dt{font-size:1.12rem;font-weight:700;color:var(--fg-0)}
 .ap-duties dd{margin:8px 0 0;color:var(--fg-1)}
@@ -210,5 +221,4 @@
 
 @media(prefers-reduced-motion:reduce){
   .ap-serp-bar span,.ap-serp-ad,.ap-chat-in,.ap-chat-out,.ap-script-bar i::after{animation:none}
-  .ap-map-reach{transition:none}
 }

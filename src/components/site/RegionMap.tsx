@@ -28,13 +28,19 @@ export const RegionMap = () => {
 
   return (
     <>
-      <svg className="ap-map" viewBox="-86 -86 172 172" role="img" aria-label={`Mapa de Umuarama e região com raio de ${km} km`}>
+      <svg className="ap-map aa-late" viewBox="-86 -86 172 172" role="img" aria-label={`Mapa de Umuarama e região com raio de ${km} km`}>
         {RADIUS_OPTIONS.map((item) => (
           <circle key={item.km} className="ap-map-ring" r={item.km} />
         ))}
         <circle className="ap-map-reach" r={1} style={{ "--km": km } as CSSProperties} />
+        {/* A chave nova faz o pulso sair de novo quando a pessoa troca o raio. */}
+        <circle key={km} className="ap-map-ping" r={1} style={{ "--km": km } as CSSProperties} />
         {TOWNS.map((town) => (
-          <g key={town.name} className={distanceKm(town) <= km ? "ap-town in" : "ap-town"}>
+          <g
+            key={town.name}
+            className={distanceKm(town) <= km ? "ap-town in" : "ap-town"}
+            style={{ "--km-town": Math.round(distanceKm(town)) } as CSSProperties}
+          >
             <circle cx={town.x} cy={town.y} r={0.95} />
             {town.label && (
               <text className={town.label === "wide" ? "ap-wide" : undefined} {...labelPosition(town)}>

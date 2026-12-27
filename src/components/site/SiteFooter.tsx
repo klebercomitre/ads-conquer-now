@@ -19,6 +19,7 @@ export const SiteFooter = () => {
                 <li key={page.path}><a href={page.path}>{page.name}</a></li>
               ))}
               <li><a href={PAGES.umuarama.path}>Tráfego pago em Umuarama</a></li>
+              <li><a href={PAGES.clients.path}>Clientes e resultados</a></li>
             </ul>
           </div>
           <div>

@@ -1,6 +1,9 @@
 import { useContent } from "@/contexts/ContentContext";
 import { PageLayout } from "@/components/site/PageLayout";
+import { ResultCard } from "@/components/site/Results";
+import { Words } from "@/components/site/sections";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
+import { HOME_CLIENTS } from "@/content/clients";
 import { PAGES } from "@/seo/pages";
 import { faqPage } from "@/seo/structured-data";
 import founders from "@/assets/founders.webp";
@@ -18,6 +21,7 @@ import smartMsSolar from "@/assets/clients/smart-ms-solar.webp";
 import ellerSemijoias from "@/assets/clients/eller-semijoias.webp";
 import connectIphone from "@/assets/clients/connect-iphone.webp";
 import otioEnsina from "@/assets/clients/otio-ensina.webp";
+import venezaCalcados from "@/assets/clients/veneza-calcados.jpg";
 
 const CLIENT_LOGOS = [
   { name: "Solution Cell", img: solutionCell },
@@ -30,7 +34,8 @@ const CLIENT_LOGOS = [
   { name: "Seu Jorge Boteco", img: seuJorge },
   { name: "FretesJá", img: fretesja },
   { name: "Smart MS Solar", img: smartMsSolar },
-  { name: "Eller Semijóias", img: ellerSemijoias },
+  { name: "Eller Semijoias", img: ellerSemijoias },
+  { name: "Veneza Calçados", img: venezaCalcados },
   { name: "Connect iPhone", img: connectIphone },
   { name: "OtioEnsina", img: otioEnsina },
 ];
@@ -50,8 +55,8 @@ export const AaLanding = () => {
                 <span className="aa-dot" aria-hidden="true" />
                 Agenda de análises gratuitas aberta · Umuarama e região
               </span>
-              <h1 className="aa-rv" style={{ ["--i" as any]: 1 }}>
-                Sua empresa vendendo mais <span className="accent">todos os dias</span>
+              <h1>
+                <Words>Sua empresa vendendo mais</Words> <span className="accent"><Words start={4}>todos os dias</Words></span>
               </h1>
               <p className="aa-lead aa-rv" style={{ ["--i" as any]: 2 }}>
                 Gestão de Google Ads e Meta Ads que transforma seu investimento em clientes reais.
@@ -238,53 +243,26 @@ export const AaLanding = () => {
           </div>
         </section>
 
-        {/* CASES */}
+        {/* RESULTADOS */}
         <section className="aa-sec" aria-labelledby="h-cases" style={{ paddingTop: 0 }}>
           <div className="aa-wrap">
             <div className="aa-center aa-rv" style={{ marginBottom: 56 }}>
-              <span className="aa-kicker"><i /> Quem confia</span>
+              <span className="aa-kicker"><i /> Resultados</span>
               <h2 className="aa-display" id="h-cases">
-                Negócios reais da região, estratégias sob medida
+                Empresas reais, com número e data
               </h2>
+              <p className="aa-lead">
+                Cada número saiu da conta do próprio cliente. Toque em um deles para ver mês a mês.
+              </p>
             </div>
             <div className="aa-cases">
-              {[
-                {
-                  img: smartMsSolar, name: "Smart MS Energia Solar", seg: "Energia solar",
-                  d1: "Gerar oportunidades qualificadas de projetos solares todos os dias.",
-                  d2: "Meta Ads com objetivo de conversa no WhatsApp + criativos segmentados por perfil de consumo de energia.",
-                },
-                {
-                  img: smartAssistencia, name: "Smart Assistência", seg: "Serviços técnicos",
-                  d1: "Gerar orçamentos qualificados todos os dias.",
-                  d2: "Google Ads em palavras de alta intenção mais Meta Ads local. Quem precisa hoje encontra a Smart hoje.",
-                },
-                {
-                  img: ishopToledo, name: "iShop Toledo", seg: "Varejo de eletrônicos",
-                  d1: "Aumentar tráfego qualificado e vendas na loja.",
-                  d2: "Campanhas de venda focadas em produtos de alto giro, com remarketing para quem demonstrou interesse.",
-                },
-              ].map((c, i) => (
-                <div key={i} className="aa-case aa-rv" style={{ ["--i" as any]: i }}>
-                  <div className="c-top">
-                    <img src={c.img} alt={c.name} loading="lazy" width={50} height={50} />
-                    <div>
-                      <h3>{c.name}</h3>
-                      <span className="seg">{c.seg}</span>
-                    </div>
-                  </div>
-                  <dl>
-                    <div><dt>Desafio</dt><dd>{c.d1}</dd></div>
-                    <div><dt>Estratégia</dt><dd>{c.d2}</dd></div>
-                  </dl>
-                </div>
-              ))}
+              {HOME_CLIENTS.map((client, i) => <ResultCard key={client.name} client={client} index={i} />)}
             </div>
-            <p className="aa-clients-line aa-rv">
-              E também: <b>Solution Cell · Arena Castelo · H.Tech · 5G Parts · Favoritta Store · Seu Jorge Boteco · FretesJá · Eller Semijóias · Connect iPhone · OtioEnsina</b>. Mais de 30 empresas atendidas em Umuarama e região.
-            </p>
             <p className="aa-clients-more">
-              <a className="aa-link" href={`${PAGES.umuarama.path}#clientes`}>Ver as empresas de Umuarama</a>
+              <a className="aa-link" href={PAGES.clients.path}>Ver todos os resultados</a>
+            </p>
+            <p className="aa-clients-line aa-rv">
+              E também: <b>Arena Castelo · Seu Jorge Boteco · Eller Semijoias · Veneza Calçados · H.Tech · iShop Toledo · 5G Parts · FretesJá · Connect iPhone · OtioEnsina</b>. Mais de 30 empresas atendidas em Umuarama e região.
             </p>
           </div>
         </section>

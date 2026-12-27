@@ -4,7 +4,7 @@
 //
 // Também gera login.html, admin.html, 404.html e sitemap.xml.
 
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react-swc";
@@ -87,8 +87,11 @@ export const prerender = (): Plugin => {
     async closeBundle() {
       const outDir = path.resolve(config.root, config.build.outDir);
       const template = await readFile(path.join(outDir, "index.html"), "utf8");
-      const save = (name: string, page: Rendered) =>
-        writeFile(path.join(outDir, `${name}.html`), fillTemplate(template, page));
+      const save = async (name: string, page: Rendered) => {
+        const file = path.join(outDir, `${name}.html`);
+        await mkdir(path.dirname(file), { recursive: true });
+        await writeFile(file, fillTemplate(template, page));
+      };
 
       await writeFile(path.join(outDir, "sitemap.xml"), sitemap());
       for (const url of PRIVATE_PATHS) await save(url.slice(1), hiddenPage("Painel | Acelera Ads"));

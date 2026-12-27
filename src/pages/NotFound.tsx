@@ -13,7 +13,7 @@ const NotFound = () => (
       <h1 className="aa-display">Essa página não existe</h1>
       <p>O endereço pode ter mudado ou foi digitado errado. Veja se é um destes:</p>
       <ul>
-        {[PAGES.home, PAGES.umuarama, ...SERVICE_PAGES].map((page) => (
+        {[PAGES.home, PAGES.umuarama, ...SERVICE_PAGES, PAGES.clients].map((page) => (
           <li key={page.path}><a className="aa-link" href={page.path}>{page.name}</a></li>
         ))}
       </ul>

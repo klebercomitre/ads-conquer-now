@@ -1,7 +1,7 @@
 import founders from "@/assets/founders-umuarama.webp";
 import { PageLayout } from "@/components/site/PageLayout";
 import { RegionMap } from "@/components/site/RegionMap";
-import { ClientList, Faq, FinalCta, PageHero, ServiceLinks } from "@/components/site/sections";
+import { ClientList, Facts, Faq, FinalCta, PageHero, ServiceLinks } from "@/components/site/sections";
 import { UMUARAMA_CLIENTS } from "@/content/clients";
 import { PAGES } from "@/seo/pages";
 import { faqPage, service, type Question } from "@/seo/structured-data";
@@ -105,14 +105,7 @@ const Umuarama = () => (
       </figure>
     </PageHero>
 
-    <dl className="ap-facts aa-wrap">
-      {FACTS.map(([name, text]) => (
-        <div key={name}>
-          <dt>{name}</dt>
-          <dd>{text}</dd>
-        </div>
-      ))}
-    </dl>
+    <Facts items={FACTS} />
 
     <section className="ap-sec" aria-labelledby="h-region">
       <div className="aa-wrap">
@@ -136,7 +129,8 @@ const Umuarama = () => (
         <h2 className="aa-display aa-rv" id="h-clients">Empresas de Umuarama que anunciam com a gente</h2>
         <ClientList clients={UMUARAMA_CLIENTS} />
         <p className="ap-after aa-rv">
-          Contando as de outras cidades, já são mais de 30 empresas atendidas.
+          Contando as de outras cidades, já são mais de 30 empresas atendidas.{" "}
+          <a className="aa-link" href={PAGES.clients.path}>Ver todos os resultados</a>
         </p>
       </div>
     </section>
