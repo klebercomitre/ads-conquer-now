@@ -27,6 +27,9 @@ const UMUARAMA_REGION: Node = {
   geoRadius: 80000,
 };
 
+/** Data com o fuso de Brasília, do jeito que o Google pede. */
+const brazilDate = (date: string) => `${date}T00:00:00-03:00`;
+
 const AREA_SERVED = [UMUARAMA, UMUARAMA_REGION, { "@type": "Country", name: "Brasil" }];
 
 export const organization = (): Node => ({
@@ -91,7 +94,7 @@ const webPage = (page: PublicPage): Node => ({
   name: page.title,
   description: page.description,
   inLanguage: "pt-BR",
-  dateModified: page.updatedAt,
+  dateModified: brazilDate(page.updatedAt),
   isPartOf: { "@id": WEBSITE_ID },
   about: { "@id": ORGANIZATION_ID },
   primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE, width: 1200, height: 630 },
@@ -128,8 +131,8 @@ export const clientResult = (page: PublicPage, client: { name: string; segment: 
     headline: page.title.split(" | ")[0],
     description: page.description,
     inLanguage: "pt-BR",
-    datePublished: "2026-12-27",
-    dateModified: page.updatedAt,
+    datePublished: brazilDate("2026-12-27"),
+    dateModified: brazilDate(page.updatedAt),
     image: OG_IMAGE,
     mainEntityOfPage: { "@id": `${pageUrl(page)}#webpage` },
     author: { "@id": ORGANIZATION_ID },
